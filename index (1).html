@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elsayed Erban | السيد عربان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tajawal:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #060a06;
+    --deep: #0a120a;
+    --green-1: #0d2b0d;
+    --green-2: #14420f;
+    --green-3: #1e6b14;
+    --green-4: #2d9e1f;
+    --green-5: #4cd137;
+    --green-glow: #39ff14;
+    --gold: #c8a84b;
+    --white: #f0f7ee;
+    --white-dim: #c8d8c4;
+    --glass: rgba(13, 43, 13, 0.4);
+    --glass-border: rgba(77, 209, 55, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── DNA BACKGROUND CANVAS ─── */
+  #dna-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(6,10,6,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    color: var(--green-5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-logo span {
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--white-dim);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--green-5);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--green-5); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .lang-toggle {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 6px 14px;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+
+  .lang-toggle:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    text-align: center;
+    padding: 120px 24px 80px;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green-5);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-name .line1 { color: var(--white); display: block; }
+  .hero-name .line2 {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--green-5);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 300;
+    color: var(--white-dim);
+    margin-bottom: 48px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-subtitle strong {
+    color: var(--green-5);
+    font-weight: 700;
+  }
+
+  .hero-signature {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+    border-right: 3px solid var(--gold);
+    padding-right: 16px;
+    display: inline-block;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .btn-primary {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 14px 36px;
+    background: var(--green-4);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary:hover {
+    background: var(--green-5);
+    color: var(--black);
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(77,209,55,0.4);
+  }
+
+  .btn-outline {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 14px 36px;
+    background: transparent;
+    color: var(--green-5);
+    border: 1px solid var(--green-5);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-outline:hover {
+    background: rgba(77,209,55,0.1);
+    transform: translateY(-2px);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.4s forwards;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, transparent, var(--green-5));
+    animation: scrollPulse 2s infinite;
+  }
+
+  .scroll-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--green-5);
+    letter-spacing: 3px;
+    writing-mode: vertical-rl;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 64px;
+  }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green-5);
+    letter-spacing: 3px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to left, transparent, var(--glass-border));
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--deep); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-image-wrap {
+    position: relative;
+  }
+
+  .about-image-box {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--green-1);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-image-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--green-3) 0%, transparent 60%);
+    opacity: 0.3;
+  }
+
+  .about-placeholder-icon {
+    font-size: 80px;
+    opacity: 0.3;
+  }
+
+  .about-image-label {
+    position: absolute;
+    bottom: -1px;
+    left: -1px;
+    right: -1px;
+    background: var(--green-4);
+    padding: 12px 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-align: center;
+  }
+
+  .about-corner {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 80px;
+    height: 80px;
+    border-top: 2px solid var(--green-5);
+    border-right: 2px solid var(--green-5);
+  }
+
+  .about-corner-b {
+    position: absolute;
+    bottom: -12px;
+    left: -12px;
+    width: 80px;
+    height: 80px;
+    border-bottom: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+
+  .about-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .about-role {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--green-5);
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+  }
+
+  .about-bio {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--white-dim);
+    margin-bottom: 32px;
+  }
+
+  .about-bio strong { color: var(--green-5); }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+
+  .stat-box {
+    border: 1px solid var(--glass-border);
+    padding: 20px;
+    text-align: center;
+    background: var(--glass);
+    transition: all 0.3s;
+  }
+
+  .stat-box:hover {
+    border-color: var(--green-5);
+    box-shadow: 0 0 20px rgba(77,209,55,0.1);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--green-5);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--white-dim);
+    margin-top: 4px;
+  }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    padding: 6px 14px;
+    border: 1px solid var(--glass-border);
+    color: var(--green-5);
+    letter-spacing: 1px;
+    background: var(--glass);
+    transition: all 0.3s;
+  }
+
+  .tag:hover {
+    border-color: var(--green-5);
+    background: rgba(77,209,55,0.1);
+  }
+
+  /* ─── ARTICLES ─── */
+  #articles { background: var(--black); }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .article-card {
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    padding: 32px;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+  }
+
+  .article-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--green-5);
+    transition: height 0.4s;
+  }
+
+  .article-card:hover::before { height: 100%; }
+
+  .article-card:hover {
+    border-color: rgba(77,209,55,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(77,209,55,0.05);
+  }
+
+  .article-cat {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--green-5);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .article-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .article-excerpt {
+    font-size: 0.9rem;
+    color: var(--white-dim);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .article-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green-5);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .article-link::after {
+    content: '←';
+    transition: transform 0.3s;
+  }
+
+  .article-card:hover .article-link::after {
+    transform: translateX(-6px);
+  }
+
+  /* ─── VIDEOS ─── */
+  #videos { background: var(--deep); }
+
+  .videos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .video-card {
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+
+  .video-card:hover {
+    border-color: rgba(77,209,55,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+
+  .video-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--green-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .video-thumb iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    position: absolute;
+    inset: 0;
+  }
+
+  .video-play {
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s;
+    background: rgba(0,0,0,0.5);
+  }
+
+  .video-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(6,10,6,0.8));
+    z-index: 1;
+  }
+
+  .video-info {
+    padding: 24px;
+  }
+
+  .video-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .video-desc {
+    font-size: 0.85rem;
+    color: var(--white-dim);
+    line-height: 1.7;
+  }
+
+  /* ─── COURSES ─── */
+  #courses { background: var(--black); }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .course-card {
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    padding: 40px;
+    transition: all 0.4s;
+    position: relative;
+  }
+
+  .course-card.featured {
+    border-color: var(--green-4);
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(77,209,55,0.05);
+  }
+
+  .course-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    padding: 4px 12px;
+    background: var(--green-4);
+    color: var(--white);
+    display: inline-block;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .course-badge.gold {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  .course-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .course-desc {
+    font-size: 0.95rem;
+    color: var(--white-dim);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .course-meta {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .course-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--white-dim);
+    letter-spacing: 1px;
+  }
+
+  .course-meta-item span:first-child { color: var(--green-5); }
+
+  /* ─── BOOK ─── */
+  #book { background: var(--deep); }
+
+  .book-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .book-cover {
+    position: relative;
+  }
+
+  .book-3d {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--green-3), var(--green-1));
+    border: 1px solid var(--green-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 8px 8px 0 var(--green-4), 16px 16px 0 rgba(77,209,55,0.2);
+    transform: perspective(800px) rotateY(-8deg);
+    transition: transform 0.4s;
+  }
+
+  .book-3d:hover {
+    transform: perspective(800px) rotateY(0deg);
+    box-shadow: 4px 4px 0 var(--green-4), 8px 8px 0 rgba(77,209,55,0.2);
+  }
+
+  .book-spine {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 20px;
+    background: var(--green-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .book-spine-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.45rem;
+    writing-mode: vertical-rl;
+    color: var(--white);
+    letter-spacing: 2px;
+    transform: rotate(180deg);
+  }
+
+  .book-front {
+    flex: 1;
+    padding: 30px 20px 30px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .book-front-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .book-front-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.5rem;
+    color: var(--green-5);
+    text-align: center;
+    letter-spacing: 2px;
+  }
+
+  .book-icon {
+    font-size: 3rem;
+    text-align: center;
+    display: block;
+  }
+
+  .book-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .book-info p {
+    font-size: 1rem;
+    color: var(--white-dim);
+    line-height: 1.9;
+    margin-bottom: 32px;
+  }
+
+  .book-features {
+    list-style: none;
+    margin-bottom: 36px;
+  }
+
+  .book-features li {
+    font-size: 0.95rem;
+    color: var(--white-dim);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .book-features li::before {
+    content: '✦';
+    color: var(--green-5);
+    font-size: 0.7rem;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--black); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .contact-info p {
+    font-size: 1rem;
+    color: var(--white-dim);
+    line-height: 1.9;
+    margin-bottom: 40px;
+  }
+
+  .social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    text-decoration: none;
+    transition: all 0.3s;
+    color: var(--white-dim);
+    font-size: 0.95rem;
+  }
+
+  .social-link:hover {
+    border-color: var(--green-5);
+    color: var(--green-5);
+    transform: translateX(-8px);
+  }
+
+  .social-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--green-5);
+    letter-spacing: 2px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--white);
+    padding: 14px 18px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: vertical;
+    direction: rtl;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--green-5);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(200,216,196,0.4); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--glass-border);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--deep);
+  }
+
+  .footer-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--green-5);
+    letter-spacing: 3px;
+  }
+
+  .footer-sig {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--white-dim);
+    opacity: 0.5;
+    letter-spacing: 1px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .container { padding: 0 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .videos-grid { grid-template-columns: 1fr; }
+    .courses-grid { grid-template-columns: 1fr; }
+    .course-card.featured { grid-column: 1; grid-template-columns: 1fr; }
+    .book-layout { grid-template-columns: 1fr; gap: 40px; }
+    .book-3d { max-width: 240px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .about-stats { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="dna-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ELSAYED <span>ERBAN</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">من أنا</a></li>
+    <li><a href="#articles">مقالات</a></li>
+    <li><a href="#videos">فيديوهات</a></li>
+    <li><a href="#courses">كورسات</a></li>
+    <li><a href="#book">الكتاب</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+  <button class="lang-toggle" onclick="toggleLang()">EN / ع</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-tag">// Genetics Engineer · Science Educator · Content Creator</div>
+    <h1 class="hero-name">
+      <span class="line1">السيد عربان</span>
+      <span class="line2">Elsayed Erban</span>
+    </h1>
+    <p class="hero-subtitle">
+      مهندس جينات · باحث في <strong>اللقاحات البيطرية</strong> · صانع محتوى علمي<br>
+      بحول أعقد العلوم لحكايات بتفهمها وبتحبها
+    </p>
+    <div class="hero-signature">
+      "كل جين وراه حكاية، وأنا هنا عشان أحكيهالك"
+    </div>
+    <div class="hero-btns">
+      <a href="#courses" class="btn-primary">ابدأ التعلم</a>
+      <a href="#about" class="btn-outline">تعرف علي أكتر</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <div class="scroll-text">SCROLL</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">01 //</span>
+      <h2 class="section-title">من أنا</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-image-wrap reveal">
+        <div class="about-image-box">
+          <span class="about-placeholder-icon">🧬</span>
+          <div class="about-image-label">ELSAYED ERBAN — GENETICS ENGINEER</div>
+        </div>
+        <div class="about-corner"></div>
+        <div class="about-corner-b"></div>
+      </div>
+      <div class="about-text reveal">
+        <h3>السيد عربان</h3>
+        <div class="about-role">GENETICS ENGINEER · RESEARCHER · EDUCATOR</div>
+        <p class="about-bio">
+          مهندس جينات بيشتغل في <strong>تصنيع اللقاحات البيطرية</strong>، وباحث بيكمل دراساته العليا في الجينات والهندسة الوراثية.
+          <br><br>
+          تخصصي في <strong>لقاحات البروتين المؤتلف</strong> باستخدام أنظمة الخلايا الحشرية، وبجانب الشغل العلمي، بصنع محتوى علمي عربي بيوصل علم الجينات والبيوتكنولوجي لملايين الشباب بأسلوب مبسط وعميق في نفس الوقت.
+        </p>
+        <div class="about-stats">
+          <div class="stat-box">
+            <span class="stat-num">∞</span>
+            <div class="stat-label">جين وراه حكاية</div>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">1</span>
+            <div class="stat-label">كتاب منشور</div>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">+</span>
+            <div class="stat-label">منصات متعددة</div>
+          </div>
+        </div>
+        <div class="about-tags">
+          <span class="tag">Genetics Engineering</span>
+          <span class="tag">Recombinant Proteins</span>
+          <span class="tag">Insect Cell Systems</span>
+          <span class="tag">Veterinary Vaccines</span>
+          <span class="tag">Science Communication</span>
+          <span class="tag">Biotechnology</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section id="articles">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">02 //</span>
+      <h2 class="section-title">المقالات العلمية</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="articles-grid">
+      <a href="#" class="article-card reveal">
+        <div class="article-cat">GENETICS</div>
+        <h3 class="article-title">DNA — الكتاب المقدس للحياة</h3>
+        <p class="article-excerpt">رحلة داخل أصغر مكتبة في الكون، حيث كل خلية فيك بتحمل 3 مليار حرف بتكتب قصتك.</p>
+        <div class="article-link">اقرأ المقالة</div>
+      </a>
+      <a href="#" class="article-card reveal">
+        <div class="article-cat">BIOTECHNOLOGY</div>
+        <h3 class="article-title">اللقاحات المؤتلفة — الثورة الهادية</h3>
+        <p class="article-excerpt">كيف بنبني لقاحات من بروتينات مؤتلفة؟ وإيه الفرق بين لقاح تقليدي ولقاح الجيل الجديد؟</p>
+        <div class="article-link">اقرأ المقالة</div>
+      </a>
+      <a href="#" class="article-card reveal">
+        <div class="article-cat">PHILOSOPHY OF SCIENCE</div>
+        <h3 class="article-title">الإنسان: جملة وراثية غير مكتملة</h3>
+        <p class="article-excerpt">لو جيناتك هي أنت، فمين اللي بيقرر مين تكون؟ فلسفة الهوية في ضوء الجينوم البشري.</p>
+        <div class="article-link">اقرأ المقالة</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">03 //</span>
+      <h2 class="section-title">الفيديوهات</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="videos-grid">
+      <div class="video-card reveal">
+        <div class="video-thumb">
+          <div class="video-play">▶</div>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">صرخة الصمت — هل النباتات تتكلم؟</h3>
+          <p class="video-desc">رحلة داخل عالم التواصل النباتي — حكاية العلم اللي لسه بيتكشف</p>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-thumb">
+          <div class="video-play">▶</div>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">باسم العلم — الجرائم المنسية</h3>
+          <p class="video-desc">لما العلم بيتحول لسلاح — قصص التجارب غير الأخلاقية في التاريخ</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">04 //</span>
+      <h2 class="section-title">الكورسات</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card featured reveal">
+        <div>
+          <div class="course-badge gold">FLAGSHIP COURSE</div>
+          <h3 class="course-title">الجينات الجزيئية — من الصفر للاحتراف</h3>
+          <p class="course-desc">
+            الكورس الأشمل في الجينات الجزيئية باللغة العربية — بتبدأ من أساسيات DNA وتوصل لتقنيات التسلسل الجيني وتعديل الجينوم بـ CRISPR.
+          </p>
+          <div class="course-meta">
+            <div class="course-meta-item"><span>📚</span> +40 درس</div>
+            <div class="course-meta-item"><span>🎯</span> مستوى متوسط</div>
+            <div class="course-meta-item"><span>🏆</span> شهادة إتمام</div>
+            <div class="course-meta-item"><span>💬</span> دعم مباشر</div>
+          </div>
+          <a href="#" class="btn-primary">سجّل في الكورس</a>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;font-size:120px;opacity:0.15;">🧬</div>
+      </div>
+      <div class="course-card reveal">
+        <div class="course-badge">BIOTECHNOLOGY</div>
+        <h3 class="course-title">تقنيات البيوتكنولوجي العملية</h3>
+        <p class="course-desc">PCR، الرحلان الكهربي، الاستنساخ، وأهم التقنيات اللي هتحتاجها في المختبر.</p>
+        <div class="course-meta">
+          <div class="course-meta-item"><span>📚</span> 20 درس</div>
+          <div class="course-meta-item"><span>🎯</span> مبتدئ</div>
+        </div>
+        <a href="#" class="btn-outline" style="margin-top:16px;display:inline-block;">اعرف أكتر</a>
+      </div>
+      <div class="course-card reveal">
+        <div class="course-badge">FREE</div>
+        <h3 class="course-title">البيولوجيا الجزيئية — مجاناً</h3>
+        <p class="course-desc">مدخل مجاني للبيولوجيا الجزيئية — للطلاب والمهتمين اللي بيبدأوا رحلتهم في العلوم.</p>
+        <div class="course-meta">
+          <div class="course-meta-item"><span>📚</span> 10 دروس</div>
+          <div class="course-meta-item"><span>🎯</span> مبتدئ</div>
+        </div>
+        <a href="#" class="btn-outline" style="margin-top:16px;display:inline-block;">ابدأ مجاناً</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">05 //</span>
+      <h2 class="section-title">الكتاب</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="book-layout">
+      <div class="book-cover reveal">
+        <div class="book-3d">
+          <div class="book-spine">
+            <span class="book-spine-text">ELSAYED ERBAN</span>
+          </div>
+          <div class="book-front">
+            <span class="book-icon">📗</span>
+            <div class="book-front-title">دليل الطالب إلى عالم البيوتكنولوجي</div>
+            <div class="book-front-sub">ELSAYED ERBAN · 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="book-info reveal">
+        <h3>دليل الطالب إلى عالم البيوتكنولوجي</h3>
+        <p>
+          الكتاب اللي كنت محتاجه أنت لما كنت بتبدأ — مرجع شامل ومبسط للبيوتكنولوجي مكتوب بأسلوب يجمع بين العمق العلمي وسهولة الفهم. مناسب للطلاب والباحثين والمهتمين اللي عايزين يفهموا علوم الحياة من منظور تطبيقي حديث.
+        </p>
+        <ul class="book-features">
+          <li>أساسيات البيوتكنولوجي من الصفر</li>
+          <li>تقنيات المختبر الأساسية والمتقدمة</li>
+          <li>تطبيقات في الطب والزراعة والصناعة</li>
+          <li>مصطلحات علمية معربة وموضحة</li>
+          <li>مراجع ومصادر للتعمق أكتر</li>
+        </ul>
+        <a href="#" class="btn-primary">اشتري الكتاب</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">06 //</span>
+      <h2 class="section-title">تواصل معي</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>خلينا نتكلم</h3>
+        <p>
+          سواء كنت طالب بيدور على توجيه، أو باحث عايز يتعاون، أو صاحب مشروع عايز محتوى علمي — أنا هنا.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-link">
+            <div class="social-icon">▶</div>
+            قناة يوتيوب — Elsayed Erban
+          </a>
+          <a href="#" class="social-link">
+            <div class="social-icon">f</div>
+            فيسبوك — السيد عربان
+          </a>
+          <a href="#" class="social-link">
+            <div class="social-icon">📱</div>
+            واتساب بوت — Genex Hub
+          </a>
+          <a href="#" class="social-link">
+            <div class="social-icon">✈</div>
+            تيليجرام — Genex Hub
+          </a>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-group">
+          <label>الاسم</label>
+          <input type="text" placeholder="اسمك هنا">
+        </div>
+        <div class="form-group">
+          <label>الإيميل</label>
+          <input type="email" placeholder="إيميلك هنا">
+        </div>
+        <div class="form-group">
+          <label>الرسالة</label>
+          <textarea rows="5" placeholder="رسالتك هنا..."></textarea>
+        </div>
+        <button class="btn-primary" style="align-self:flex-start">أرسل الرسالة</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ELSAYED ERBAN // GENEX HUB</div>
+  <div class="footer-sig">"كل جين وراه حكاية، وأنا هنا عشان أحكيهالك"</div>
+  <div class="footer-copy">© 2025 ALL RIGHTS RESERVED</div>
+</footer>
+
+<script>
+// ─── DNA CANVAS ANIMATION ───
+const canvas = document.getElementById('dna-canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const strands = [];
+for (let i = 0; i < 3; i++) {
+  strands.push({
+    x: (i + 0.5) * (window.innerWidth / 3),
+    offset: i * 80,
+    speed: 0.4 + i * 0.15
+  });
+}
+
+let t = 0;
+
+function drawDNA() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  strands.forEach(strand => {
+    const amp = 60;
+    const freq = 0.018;
+    const gap = 18;
+
+    // Draw backbone 1
+    ctx.beginPath();
+    ctx.strokeStyle = '#2d9e1f';
+    ctx.lineWidth = 1.5;
+    for (let y = 0; y < canvas.height; y += 3) {
+      const x = strand.x + Math.sin(y * freq + t * strand.speed + strand.offset) * amp;
+      y === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Draw backbone 2
+    ctx.beginPath();
+    ctx.strokeStyle = '#14420f';
+    ctx.lineWidth = 1.5;
+    for (let y = 0; y < canvas.height; y += 3) {
+      const x = strand.x - Math.sin(y * freq + t * strand.speed + strand.offset) * amp;
+      y === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Draw rungs
+    for (let y = gap; y < canvas.height; y += gap) {
+      const x1 = strand.x + Math.sin(y * freq + t * strand.speed + strand.offset) * amp;
+      const x2 = strand.x - Math.sin(y * freq + t * strand.speed + strand.offset) * amp;
+      const phase = Math.sin(y * freq + t * strand.speed + strand.offset);
+
+      ctx.beginPath();
+      ctx.strokeStyle = phase > 0 ? 'rgba(77,209,55,0.6)' : 'rgba(200,168,75,0.4)';
+      ctx.lineWidth = 1;
+      ctx.moveTo(x1, y);
+      ctx.lineTo(x2, y);
+      ctx.stroke();
+
+      // Nodes
+      [x1, x2].forEach(x => {
+        ctx.beginPath();
+        ctx.fillStyle = phase > 0 ? 'rgba(77,209,55,0.8)' : 'rgba(200,168,75,0.6)';
+        ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+  });
+
+  t += 0.008;
+  requestAnimationFrame(drawDNA);
+}
+
+drawDNA();
+
+// ─── SCROLL REVEAL ───
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+reveals.forEach(el => observer.observe(el));
+
+// ─── NAV SCROLL ───
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 50) {
+    nav.style.borderBottomColor = 'rgba(77,209,55,0.2)';
+  } else {
+    nav.style.borderBottomColor = 'rgba(77,209,55,0.15)';
+  }
+});
+
+// ─── LANG TOGGLE (placeholder) ───
+let isAr = true;
+function toggleLang() {
+  isAr = !isAr;
+  document.documentElement.lang = isAr ? 'ar' : 'en';
+  document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+  document.querySelector('.lang-toggle').textContent = isAr ? 'EN / ع' : 'ع / EN';
+}
+
+// ─── SMOOTH ACTIVE NAV ───
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current
+      ? 'var(--green-5)'
+      : '';
+  });
+});
+</script>
+</body>
+</html>
